@@ -7,9 +7,9 @@ class Contact
 {
 public:
 	Contact(void);
-	void	setFirstName(std::string fn);
+	void	setFirstName(const std::string &fn);
 
-	std::string	getFirstName(void) const;
+	const std::string &	getFirstName(void) const;
 
 
 private:

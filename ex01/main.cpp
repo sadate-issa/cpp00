@@ -13,6 +13,8 @@ int main(void)
 	book.addContact(c);
 	c.setFirstName("Linus");
 	book.addContact(c);
+	const Contact &g = book.getContactAt(1);
+	std::cout << g.getFirstName() << std::endl;
 	c.setFirstName("Raissa");
 	book.addContact(c);
 	c.setFirstName("Sofiane");
@@ -27,6 +29,9 @@ int main(void)
 	book.addContact(c);
 	c.setFirstName("Sadate");
 	book.addContact(c);
-	book.displayContacts();
+	c.setFirstName("Caroline");
+	book.addContact(c);
+	//book.displayContacts();
+	std::cout << g.getFirstName() << std::endl;
 	return 0;
 }

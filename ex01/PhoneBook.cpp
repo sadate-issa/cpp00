@@ -4,6 +4,10 @@ PhoneBook::PhoneBook(void) : _count(0), _next(0)
 {
 }
 
+const Contact &PhoneBook::getContactAt(std::size_t i) const
+{
+	return (_contacts[i]);
+}
 
 void	PhoneBook::addContact(const Contact &c)
 {

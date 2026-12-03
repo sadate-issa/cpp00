@@ -9,6 +9,7 @@ class PhoneBook
 {
 public:
 	PhoneBook(void);
+	const Contact &getContactAt(std::size_t i) const;
 	void	addContact(const Contact &c);
 	void	displayContacts(void) const;
 

@@ -5,12 +5,12 @@ Contact::Contact(void)
 }
 
 
-void	Contact::setFirstName(std::string fn)
+void	Contact::setFirstName(const std::string &fn)
 {
 	_firstName = fn;
 }
 
-std::string	Contact::getFirstName(void) const
+const std::string &	Contact::getFirstName(void) const
 {
 	return (_firstName);
 }
