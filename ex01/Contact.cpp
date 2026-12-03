@@ -1,22 +1,32 @@
 #include "Contact.hpp"
 
-Contact::Contact(void)
+Contact::Contact()
 {
 }
 
+Contact::~Contact()
+{
+}
 
-void	Contact::setFirstName(const std::string &fn)
+void	Contact::setContact(std::string fn, std::string ln, std::string nn,
+							std::string pn, std::string ds)
 {
 	_firstName = fn;
+	_lastName = ln;
+	_nickName = nn;
+	_phoneNumber = pn;
+	_darkestSecret = ds;
 }
 
-const std::string &	Contact::getFirstName(void) const
+
+
+std::string	Contact::getFirstName(void) const
 {
 	return (_firstName);
 }
 
 
-/* std::string	Contact::getLastName(void) const
+std::string	Contact::getLastName(void) const
 {
 	return (_lastName);
 }
@@ -34,15 +44,16 @@ std::string	Contact::getPhoneNumber(void) const
 std::string	Contact::getDarkestSecret(void) const
 {
 	return (_darkestSecret);
-} */
+}
 
 /*
-void		Contact::setContact(std::string fn, std::string ln, std::string nn, std::string pn, std::string ds)
+void	Contact::setFirstName(const std::string &fn)
 {
 	_firstName = fn;
-	_lastName = ln;
-	_nickName = nn;
-	_phoneNumber = pn;
-	_darkestSecret = ds;
+}
+
+const std::string &	Contact::getFirstName(void) const
+{
+	return (_firstName);
 }
 */

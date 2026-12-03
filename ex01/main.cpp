@@ -1,10 +1,93 @@
 #include "PhoneBook.hpp"
-#include "Contact.hpp"
+#include <iostream>
+#include <string>
+
+
+std::string 	readField(const std::string &prompt)
+{
+	std::string	value;
+
+	while (true)
+	{
+		std::cout << prompt << std::endl;
+		std::getline(std::cin, value);
+		if (std::cin.eof())
+			return ("");
+		else if (!value.empty())
+			return (value);
+	}
+}
 
 int main(void)
 {
 	PhoneBook	book;
+	std::string	input;
+	std::string firstname;
+	std::string lastname;
+	std::string nickname;
+	std::string phonenumber;
+	std::string darkestsecret;
 	Contact		c;
+
+	while (true)
+	{
+		std::cout << "Enter a command: ADD, SEARCH, EXIT" << std::endl;
+		std::getline(std::cin, input);
+		if (std::cin.eof())
+			break;
+		else if (input == "EXIT")
+			break;
+		else if (input == "ADD")
+		{
+			firstname = readField("Enter first name :");
+			if (std::cin.eof())
+				break;
+			lastname = readField("Enter last name :");
+			if (std::cin.eof())
+				break;
+			nickname = readField("Enter nickname :");
+			if (std::cin.eof())
+				break;
+			phonenumber = readField("Enter phonenumber :");
+			if (std::cin.eof())
+				break;
+			darkestsecret = readField("Enter darkest secret :");
+			if (std::cin.eof())
+				break;
+			c.setContact(firstname, lastname, nickname, phonenumber, darkestsecret);
+			book.addContact(c);
+		}
+	}
+	return 0;
+}
+
+
+/*
+		if (input == "ADD")
+		{
+			std::cout << "Enter firstname :" << std::endl;
+			std::getline(std::cin, firstname);
+				break;
+			std::cout << "Enter lastname :" << std::endl;
+			if (!(std::getline(std::cin, lastname)));
+				break;
+			std::cout << "Enter nickname :" << std::endl;
+			if (!(std::getline(std::cin, nickname)));
+				break;
+			std::cout << "Enter phonenumber :" << std::endl;
+			if (!(std::getline(std::cin, phonenumber)));
+				break;
+			std::cout << "Enter darkestsecret :" << std::endl;
+			if (!(std::getline(std::cin, darkestsecret)));
+				break;
+			c.setContact(firstname, lastname, nickname, phonenumber, darkestsecret);
+			book.addContact(c);
+		}
+*/
+
+
+/*
+Contact		c;
 
 	book.displayContacts();
 	c.setFirstName("Ada");
@@ -33,5 +116,55 @@ int main(void)
 	book.addContact(c);
 	//book.displayContacts();
 	std::cout << g.getFirstName() << std::endl;
-	return 0;
+*/
+
+/*
+void	Contact::enterContact()
+{
+	while (true)
+	{
+		std::cout << "Enter first name :" << std::endl;
+		std::getline(std::cin, _firstName);
+		if (!_firstName.empty())
+			break;
+		if (std::cin.eof())
+			break;
+	}
+	while (true)
+	{
+		std::cout << "Enter last name :" << std::endl;
+		std::getline(std::cin, _lastName);
+		if (!_lastName.empty())
+			break;
+		if (std::cin.eof())
+			break;
+	}
+	while (true)
+	{
+		std::cout << "Enter nickname :" << std::endl;
+		std::getline(std::cin, _nickName);
+		if (!_nickName.empty())
+			break;
+		if (std::cin.eof())
+			break;
+	}
+	while (true)
+	{
+		std::cout << "Enter phone number :" << std::endl;
+		std::getline(std::cin, _phoneNumber);
+		if (!_phoneNumber.empty())
+			break;
+		if (std::cin.eof())
+			break;
+	}
+	while (true)
+	{
+		std::cout << "Enter darkest secret :" << std::endl;
+		std::getline(std::cin, _darkestSecret);
+		if (!_darkestSecret.empty())
+			break;
+		if (std::cin.eof())
+		break;
+	}
 }
+*/
