@@ -9,11 +9,12 @@ std::string 	readField(const std::string &prompt)
 
 	while (true)
 	{
-		std::cout << prompt << std::endl;
-		std::getline(std::cin, value);
-		if (std::cin.eof())
+		std::cout << prompt;
+		if (!std::getline(std::cin, value))
 			return ("");
-		else if (!value.empty())
+		else if (value.empty())
+			std::cout << "Empty field" << std::endl;
+		else
 			return (value);
 	}
 }
@@ -22,40 +23,54 @@ int main(void)
 {
 	PhoneBook	book;
 	std::string	input;
+	std::string	index;
 	std::string firstname;
 	std::string lastname;
 	std::string nickname;
 	std::string phonenumber;
 	std::string darkestsecret;
 	Contact		c;
+	int digit = 0;
 
 	while (true)
 	{
-		std::cout << "Enter a command: ADD, SEARCH, EXIT" << std::endl;
-		std::getline(std::cin, input);
-		if (std::cin.eof())
-			break;
+		std::cout << "Enter a command: ADD, SEARCH or EXIT." << std::endl;
+		if (!std::getline(std::cin, input))
+			break ;
 		else if (input == "EXIT")
 			break;
 		else if (input == "ADD")
 		{
-			firstname = readField("Enter first name :");
+			firstname = readField("Enter first name: ");
 			if (std::cin.eof())
 				break;
-			lastname = readField("Enter last name :");
+			lastname = readField("Enter last name: ");
 			if (std::cin.eof())
 				break;
-			nickname = readField("Enter nickname :");
+			nickname = readField("Enter nickname: ");
 			if (std::cin.eof())
 				break;
-			phonenumber = readField("Enter phonenumber :");
+			phonenumber = readField("Enter phonenumber: ");
 			if (std::cin.eof())
 				break;
-			darkestsecret = readField("Enter darkest secret :");
+			darkestsecret = readField("Enter darkest secret: ");
 			if (std::cin.eof())
 				break;
 			c.setContact(firstname, lastname, nickname, phonenumber, darkestsecret);
 			book.addContact(c);
+		}
+		else if (input == "SEARCH")
+		{
+			if (book.displayContacts())
+			{
+				std::cout << "Enter contact index: ";
+				if (!std::getline(std::cin, index))
+					break ;
+				if (book.parseIndex(index, digit))
+					book.displayContactDetails(digit);
+				else
+					std::cout << "Invalid index." << std::endl;
+			}
 		}
 	}
 	return 0;
@@ -168,3 +183,7 @@ void	Contact::enterContact()
 	}
 }
 */
+
+		//std::getline(std::cin, input);
+		//if (std::cin.eof())
+			//break;

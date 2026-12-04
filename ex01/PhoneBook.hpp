@@ -10,8 +10,9 @@ public:
 	PhoneBook();
 	~PhoneBook();
 	void	addContact(const Contact &newContact);
-	void	displayContacts(void) const;
+	bool	displayContacts(void) const;
 	void	displayContactDetails(int index) const;
+	bool		parseIndex(const std::string &s, int &out);
 
 private:
 	Contact	_contacts[8];
